@@ -63,9 +63,11 @@ cd server && npm test        # run tests
 ```
 
 ## 7. Screenshots / Demo
-![Dashboard](./screenshots/dashboard.png)
-![Board](./screenshots/board.png)
-![Error handling](./screenshots/error.png)
+<img width="952" height="568" alt="dashboard png" src="https://github.com/user-attachments/assets/71f4a44e-6693-4016-8ef0-91386168b3e1" />
+<img width="957" height="566" alt="board png" src="https://github.com/user-attachments/assets/abbe6e33-5eed-46f7-b02b-c9bc89181162" />
+
+
+
 
 Demo video: <link>
 
