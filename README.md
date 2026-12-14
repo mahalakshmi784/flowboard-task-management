@@ -23,49 +23,9 @@ DevOps teams juggle deployments, bug fixes and infra tasks, often scattered acro
 | AI tooling | Code0 VS Code extension |
 
 ## 4. Architecture
-flowboard_task_management/
-flowboard_task_management/
-├── server/
-│   ├── server.js                    # Env load, DB connect & server start
-│   ├── .env.example                 # Sample environment variables
-│   ├── src/
-│   │   ├── app.js                   # Express app, CORS, JSON & routes
-│   │   ├── config/
-│   │   │   └── db.js                # Mongoose connection setup
-│   │   ├── models/
-│   │   │   ├── Project.js           # Project schema & validations
-│   │   │   └── Task.js              # Task schema, history & isOverdue
-│   │   ├── controllers/
-│   │   │   ├── projectController.js # Projects CRUD & cascade delete
-│   │   │   ├── taskController.js    # Tasks CRUD, workflow & timestamps
-│   │   │   └── statsController.js   # Metrics & cycle time calculation
-│   │   ├── routes/
-│   │   │   ├── projects.js          # /api/projects endpoints
-│   │   │   ├── tasks.js             # /api/tasks & move endpoints
-│   │   │   └── stats.js             # /api/stats endpoint
-│   │   └── middleware/
-│   │       ├── validate.js          # Request validation check
-│   │       └── errorHandler.js      # Centralized error handling
-│   └── tests/
-│       └── api.test.js              # Jest & Supertest integration tests
-├── client/
-│   ├── vite.config.js               # Vite dev & build config
-│   └── src/
-│       ├── main.jsx                 # React root & router setup
-│       ├── App.jsx                  # Navigation & page routes
-│       ├── index.css                # Global & board styling
-│       ├── api/
-│       │   └── client.js            # Axios client & error helper
-│       ├── components/
-│       │   └── StatusBadge.jsx      # Status & priority badge
-│       └── pages/
-│           ├── Dashboard.jsx        # KPI summary cards
-│           ├── Board.jsx            # Kanban board & task history
-│           └── Projects.jsx         # Project management view
-├── CODE0_TASKS.md                   # Code0 tasks, notes & screenshots
-├── screenshots/
-│   └── code0/                       # Task screenshots folder
-└── .gitignore                       # Ignored files & folders
+flowboard_task_management/[Architecture.txt](https://github.com/user-attachments/files/36345100/Architecture.txt)
+
+
 
 Key design decisions:
 - Workflow rules live on the server (TRANSITIONS map), so the API can't be used to corrupt the flow.
