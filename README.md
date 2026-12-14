@@ -24,48 +24,48 @@ DevOps teams juggle deployments, bug fixes and infra tasks, often scattered acro
 
 ## 4. Architecture
 flowboard_task_management/
+flowboard_task_management/
 ├── server/
-│   ├── server.js                      # Loads .env, connects DB, starts Express on PORT
-│   ├── .env.example                   # Sample env template (PORT, MONGO_URI, MONGO_URI_TEST)
+│   ├── server.js                    # Env load, DB connect & server start
+│   ├── .env.example                 # Sample environment variables
 │   ├── src/
-│   │   ├── app.js                     # Express middleware, CORS, JSON parser & /api routes
+│   │   ├── app.js                   # Express app, CORS, JSON & routes
 │   │   ├── config/
-│   │   │   └── db.js                  # Mongoose MongoDB connection helper
+│   │   │   └── db.js                # Mongoose connection setup
 │   │   ├── models/
-│   │   │   ├── Project.js             # Project schema, unique name & length constraints
-│   │   │   └── Task.js                # Task schema, workflow history & isOverdue virtual
+│   │   │   ├── Project.js           # Project schema & validations
+│   │   │   └── Task.js              # Task schema, history & isOverdue
 │   │   ├── controllers/
-│   │   │   ├── projectController.js   # Project CRUD & cascade delete related tasks
-│   │   │   ├── taskController.js      # Task CRUD, state transitions & timestamps
-│   │   │   └── statsController.js     # Status counts, overdue, 7-day done & avgCycleHours
+│   │   │   ├── projectController.js # Projects CRUD & cascade delete
+│   │   │   ├── taskController.js    # Tasks CRUD, workflow & timestamps
+│   │   │   └── statsController.js   # Metrics & cycle time calculation
 │   │   ├── routes/
-│   │   │   ├── projects.js            # /api/projects endpoints & validation rules
-│   │   │   ├── tasks.js               # /api/tasks & /api/tasks/:id/move endpoints
-│   │   │   └── stats.js               # /api/stats endpoint
+│   │   │   ├── projects.js          # /api/projects endpoints
+│   │   │   ├── tasks.js             # /api/tasks & move endpoints
+│   │   │   └── stats.js             # /api/stats endpoint
 │   │   └── middleware/
-│   │       ├── validate.js            # express-validator error formatter (400)
-│   │       └── errorHandler.js        # Centralized handler for Mongoose/Cast/11000/500
+│   │       ├── validate.js          # Request validation check
+│   │       └── errorHandler.js      # Centralized error handling
 │   └── tests/
-│       └── api.test.js                # Jest + Supertest API integration tests
+│       └── api.test.js              # Jest & Supertest integration tests
 ├── client/
-│   ├── vite.config.js                 # Vite dev server & build configuration
+│   ├── vite.config.js               # Vite dev & build config
 │   └── src/
-│       ├── main.jsx                   # React root mount & BrowserRouter setup
-│       ├── App.jsx                    # Top nav bar & routes (/, /board, /projects)
-│       ├── index.css                  # Layout, Kanban board, cards & badge styles
+│       ├── main.jsx                 # React root & router setup
+│       ├── App.jsx                  # Navigation & page routes
+│       ├── index.css                # Global & board styling
 │       ├── api/
-│       │   └── client.js              # Axios instance & errMsg error helper
+│       │   └── client.js            # Axios client & error helper
 │       ├── components/
-│       │   └── StatusBadge.jsx        # Priority & status pill badge component
+│       │   └── StatusBadge.jsx      # Status & priority badge
 │       └── pages/
-│           ├── Dashboard.jsx          # Summary KPI cards & project filter stats
-│           ├── Board.jsx              # 4-column board, task actions & move history
-│           └── Projects.jsx           # Project creation, list & delete flow
-├── CODE0_TASKS.md                     # Code0 tasks log, own-words notes & screenshots
+│           ├── Dashboard.jsx        # KPI summary cards
+│           ├── Board.jsx            # Kanban board & task history
+│           └── Projects.jsx         # Project management view
+├── CODE0_TASKS.md                   # Code0 tasks, notes & screenshots
 ├── screenshots/
-│   └── code0/                         # Task screenshots (task1.png.png - task5.png.png)
-└── .gitignore                         # Ignores node_modules, .env & dist
-<paste folder tree from Step 3>
+│   └── code0/                       # Task screenshots folder
+└── .gitignore                       # Ignored files & folders
 
 Key design decisions:
 - Workflow rules live on the server (TRANSITIONS map), so the API can't be used to corrupt the flow.
