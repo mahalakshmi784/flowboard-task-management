@@ -74,12 +74,16 @@ cd server && npm test        # run tests
 Demo video: <link>
 
 ## 8. AI Development Experience (Code0)
-<2 short honest paragraphs: how you used Code0 (understanding, review, debugging, tests, refactor), how you verified its output (Thunder Client, Jest, manual checks), what you rejected or changed. Mention if you also used another AI assistant for planning.>
+I used the **Code0** VS Code extension actively across the development lifecycle—from quickly mapping out routes, controllers, and Mongoose models to reviewing edge cases, debugging invalid state transitions, drafting Jest/Supertest test cases, and refactoring repetitive logic into cleaner helpers. Rather than accepting code blindly, I verified every suggestion through manual testing in the browser (`localhost:5173`), endpoint checks in Thunder Client, and automated Jest test runs.
+
+I also used another AI assistant earlier for high-level planning and breaking down project requirements, while treating Code0 as an implementation and review partner inside VS Code. Whenever Code0 suggested overly complex abstractions or looser state updates, I pushed back and kept the architecture focused—enforcing workflow rules strictly on the server via the `TRANSITIONS` map, keeping task stage changes isolated to `PATCH /api/tasks/:id/move`, and computing `isOverdue` dynamically as a virtual field.
 
 ## 9. Tasks Where I Used Code0
-1. <Task 1 – one line + link to docs/CODE0_LOG.md>
-2. ...
-(3–5 tasks; full details in [docs/CODE0_LOG.md](./docs/CODE0_LOG.md))
+1. Explored and reviewed Express routes, controllers, validation middleware, and Mongoose schemas — [docs/CODE0_LOG.md](./docs/CODE0_LOG.md)
+2. Enforced server-side workflow transitions (`backlog` → `in_progress` → `review` → `done`) and recorded move history timestamps — [docs/CODE0_LOG.md](./docs/CODE0_LOG.md)
+3. Refined validation and error responses for invalid IDs, duplicate entries, stage-skip attempts, and cascading project deletes — [docs/CODE0_LOG.md](./docs/CODE0_LOG.md)
+4. Wrote and verified Jest/Supertest integration tests covering validation, duplicates, stage-skip rejection, full task flow, and invalid IDs — [docs/CODE0_LOG.md](./docs/CODE0_LOG.md)
+5. Refactored backend/frontend logic and verified dashboard delivery metrics (`tasks per stage`, `overdue tasks`, `done in last 7 days`, `average cycle time`) — [docs/CODE0_LOG.md](./docs/CODE0_LOG.md)
 
 ## Testing
 - Automated: 7 Jest/Supertest tests (validation, duplicates, stage-skip rejection, full flow, invalid IDs)
