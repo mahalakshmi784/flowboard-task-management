@@ -23,11 +23,48 @@ DevOps teams juggle deployments, bug fixes and infra tasks, often scattered acro
 | AI tooling | Code0 VS Code extension |
 
 ## 4. Architecture
-```
-React (Vite) --HTTP/JSON--> Express API --Mongoose--> MongoDB
- pages/components            routes → controllers       Project, Task
- axios client                validation + error mw
-```
+flowboard_task_management/
+├── server/
+│   ├── server.js                      # Loads .env, connects DB, starts Express on PORT
+│   ├── .env.example                   # Sample env template (PORT, MONGO_URI, MONGO_URI_TEST)
+│   ├── src/
+│   │   ├── app.js                     # Express middleware, CORS, JSON parser & /api routes
+│   │   ├── config/
+│   │   │   └── db.js                  # Mongoose MongoDB connection helper
+│   │   ├── models/
+│   │   │   ├── Project.js             # Project schema, unique name & length constraints
+│   │   │   └── Task.js                # Task schema, workflow history & isOverdue virtual
+│   │   ├── controllers/
+│   │   │   ├── projectController.js   # Project CRUD & cascade delete related tasks
+│   │   │   ├── taskController.js      # Task CRUD, state transitions & timestamps
+│   │   │   └── statsController.js     # Status counts, overdue, 7-day done & avgCycleHours
+│   │   ├── routes/
+│   │   │   ├── projects.js            # /api/projects endpoints & validation rules
+│   │   │   ├── tasks.js               # /api/tasks & /api/tasks/:id/move endpoints
+│   │   │   └── stats.js               # /api/stats endpoint
+│   │   └── middleware/
+│   │       ├── validate.js            # express-validator error formatter (400)
+│   │       └── errorHandler.js        # Centralized handler for Mongoose/Cast/11000/500
+│   └── tests/
+│       └── api.test.js                # Jest + Supertest API integration tests
+├── client/
+│   ├── vite.config.js                 # Vite dev server & build configuration
+│   └── src/
+│       ├── main.jsx                   # React root mount & BrowserRouter setup
+│       ├── App.jsx                    # Top nav bar & routes (/, /board, /projects)
+│       ├── index.css                  # Layout, Kanban board, cards & badge styles
+│       ├── api/
+│       │   └── client.js              # Axios instance & errMsg error helper
+│       ├── components/
+│       │   └── StatusBadge.jsx        # Priority & status pill badge component
+│       └── pages/
+│           ├── Dashboard.jsx          # Summary KPI cards & project filter stats
+│           ├── Board.jsx              # 4-column board, task actions & move history
+│           └── Projects.jsx           # Project creation, list & delete flow
+├── CODE0_TASKS.md                     # Code0 tasks log, own-words notes & screenshots
+├── screenshots/
+│   └── code0/                         # Task screenshots (task1.png.png - task5.png.png)
+└── .gitignore                         # Ignores node_modules, .env & dist
 <paste folder tree from Step 3>
 
 Key design decisions:
