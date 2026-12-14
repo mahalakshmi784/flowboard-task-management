@@ -65,6 +65,8 @@ cd server && npm test        # run tests
 ## 7. Screenshots / Demo
 <img width="952" height="568" alt="dashboard png" src="https://github.com/user-attachments/assets/71f4a44e-6693-4016-8ef0-91386168b3e1" />
 <img width="957" height="566" alt="board png" src="https://github.com/user-attachments/assets/abbe6e33-5eed-46f7-b02b-c9bc89181162" />
+<img width="934" height="476" alt="project png" src="https://github.com/user-attachments/assets/50e2a274-3c43-4f8e-b3e9-454dbee9f5c7" />
+
 
 
 
