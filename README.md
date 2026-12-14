@@ -1,1 +1,91 @@
-# flowboard-task-management
+# FlowBoard: Task Flow Management for DevOps Teams
+
+> Track work through enforced workflow stages and measure how fast your team delivers.
+
+## 1. Description
+DevOps teams juggle deployments, bug fixes and infra tasks, often scattered across chats and spreadsheets. It's hard to see what is stuck, overdue, or how long work takes. FlowBoard gives teams one place to manage projects, move tasks through a controlled workflow, and view delivery metrics.
+
+## 2. Features
+- Projects: create, list, delete (deleting removes its tasks)
+- Tasks: title, priority, assignee, due date; edit and delete
+- Enforced workflow: backlog → in_progress → review → done (stage skipping rejected by the server; reopening allowed)
+- Activity history: every move is recorded with timestamp
+- Dashboard: tasks per stage, overdue tasks, done in last 7 days, average cycle time
+- Validation and friendly error messages (client and server)
+
+## 3. Technologies Used
+| Layer | Technology |
+|---|---|
+| Frontend | React (Vite), React Router, Axios, CSS |
+| Backend | Node.js, Express.js, express-validator |
+| Database | MongoDB, Mongoose |
+| Testing | Jest, Supertest |
+| AI tooling | Code0 VS Code extension |
+
+## 4. Architecture
+```
+React (Vite) --HTTP/JSON--> Express API --Mongoose--> MongoDB
+ pages/components            routes → controllers       Project, Task
+ axios client                validation + error mw
+```
+<paste folder tree from Step 3>
+
+Key design decisions:
+- Workflow rules live on the server (TRANSITIONS map), so the API can't be used to corrupt the flow.
+- `status` can only change via `PATCH /api/tasks/:id/move`, never via generic update.
+- `isOverdue` is a computed virtual field, so it never goes stale.
+
+### API
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET/POST | /api/projects | List / create |
+| DELETE | /api/projects/:id | Delete project and its tasks |
+| GET/POST | /api/tasks | List (filters: project, status, priority) / create |
+| PUT/DELETE | /api/tasks/:id | Update / delete |
+| PATCH | /api/tasks/:id/move | Move between stages (validated) |
+| GET | /api/stats | Dashboard metrics |
+
+## 5. Setup and Installation
+Prerequisites: Node.js 20+, MongoDB (local or Atlas), Git.
+```bash
+git clone https://github.com/<username>/flowboard-task-management.git
+cd flowboard-task-management
+cd server && npm install && cp .env.example .env   # fill in MONGO_URI values
+cd ../client && npm install
+```
+
+## 6. Running the Application
+```bash
+cd server && npm run seed    # optional sample data
+cd server && npm run dev     # API on http://localhost:5000
+cd client && npm run dev     # App on http://localhost:5173
+cd server && npm test        # run tests
+```
+
+## 7. Screenshots / Demo
+![Dashboard](./screenshots/dashboard.png)
+![Board](./screenshots/board.png)
+![Error handling](./screenshots/error.png)
+
+Demo video: <link>
+
+## 8. AI Development Experience (Code0)
+<2 short honest paragraphs: how you used Code0 (understanding, review, debugging, tests, refactor), how you verified its output (Thunder Client, Jest, manual checks), what you rejected or changed. Mention if you also used another AI assistant for planning.>
+
+## 9. Tasks Where I Used Code0
+1. <Task 1 – one line + link to docs/CODE0_LOG.md>
+2. ...
+(3–5 tasks; full details in [docs/CODE0_LOG.md](./docs/CODE0_LOG.md))
+
+## Testing
+- Automated: 7 Jest/Supertest tests (validation, duplicates, stage-skip rejection, full flow, invalid IDs)
+- Manual checklist: <table of pass/fail>
+
+## Known Limitations
+- No authentication or user accounts (assignee is free text)
+- No pagination
+- No drag-and-drop or real-time updates
+- No edit-task UI (API supports it)
+
+## Future Improvements
+JWT auth, drag-and-drop, Slack notifications, Docker + CI/CD, per-user dashboards.
