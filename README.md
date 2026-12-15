@@ -23,6 +23,7 @@ DevOps teams juggle deployments, bug fixes and infra tasks, often scattered acro
 | AI tooling | Code0 VS Code extension |
 
 ## 4. Architecture
+```text
 flowboard_task_management/
 ├── server/
 │   ├── server.js                         # Loads .env, connects DB, starts Express server
@@ -59,7 +60,8 @@ flowboard_task_management/
 │           └── Projects.jsx              # Project creation, list & cascade delete view
 ├── CODE0_TASKS.md                        # Code0 prompts, own-words notes & screenshots
 ├── screenshots/code0/                    # Task screenshots (task1.png.png - task5.png.png)
-└── .gitignore                            # Ignores node_modules, .env & dist
+└── .gitignore                          # Ignores node_modules, .env & dist
+```
 
 
 
